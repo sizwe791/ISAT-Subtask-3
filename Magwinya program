@@ -1,0 +1,147 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+const int SIZE = 50;
+
+// FUNCTION TO DISPLAY MENU
+void showMenu() {
+    cout << "\n====== Magwinya Magic Order System ======\n";
+    cout << "1. Add a new order\n";
+    cout << "2. Display all orders\n";
+    cout << "3. Find an order by Order ID\n";
+    cout << "4. Calculate total revenue\n";
+    cout << "5. Exit\n";
+    cout << "Choose an option: ";
+}
+
+int main() {
+    string orderID[SIZE];
+    string customerName[SIZE];
+    int numMagwinyas[SIZE];
+    float totalAmount[SIZE];
+
+    // INITIALIZE 10 ORDERS
+    int orderCount = 10;
+
+    orderID[0] = "101"; customerName[0] = "Thabo"; numMagwinyas[0] = 3; totalAmount[0] = 15.75;
+    orderID[1] = "102"; customerName[1] = "Lerato"; numMagwinyas[1] = 5; totalAmount[1] = 30.50;
+    orderID[2] = "103"; customerName[2] = "Nomvula"; numMagwinyas[2] = 2; totalAmount[2] = 10.00;
+    orderID[3] = "104"; customerName[3] = "Sipho"; numMagwinyas[3] = 4; totalAmount[3] = 22.00;
+    orderID[4] = "105"; customerName[4] = "Bongani"; numMagwinyas[4] = 6; totalAmount[4] = 40.25;
+    orderID[5] = "106"; customerName[5] = "Lindiwe"; numMagwinyas[5] = 1; totalAmount[5] = 5.50;
+    orderID[6] = "107"; customerName[6] = "Jabulani"; numMagwinyas[6] = 3; totalAmount[6] = 18.00;
+    orderID[7] = "108"; customerName[7] = "Ayanda"; numMagwinyas[7] = 2; totalAmount[7] = 12.75;
+    orderID[8] = "109"; customerName[8] = "Kgosi"; numMagwinyas[8] = 5; totalAmount[8] = 28.00;
+    orderID[9] = "110"; customerName[9] = "Refilwe"; numMagwinyas[9] = 4; totalAmount[9] = 24.50;
+
+    // Fill remaining slots with default values
+    for (int i = orderCount; i < SIZE; i++) {
+        orderID[i] = "0";
+        customerName[i] = "";
+        numMagwinyas[i] = 0;
+        totalAmount[i] = 0.0;
+    }
+
+    int choice;
+    do {
+        showMenu();
+        cin >> choice;
+        cin.ignore(); // To clear newline from buffer
+
+        switch (choice) {
+            case 1: {
+                if (orderCount >= SIZE) {
+                    cout << "Cannot add more orders. Maximum limit reached (50).\n";
+                } else {
+                    string custName;
+                    int qty;
+                    float total;
+
+                    cout << "Enter customer name: ";
+                    getline(cin, custName);
+                    cout << "Enter number of magwinyas: ";
+                    cin >> qty;
+                    cout << "Enter total cost: R";
+                    cin >> total;
+
+                    // Generate next Order ID
+                    int lastID = stoi(orderID[orderCount - 1]);
+                    int newID = lastID + 1;
+
+                    orderID[orderCount] = to_string(newID);
+                    customerName[orderCount] = custName;
+                    numMagwinyas[orderCount] = qty;
+                    totalAmount[orderCount] = total;
+
+                    orderCount++;
+                    cout << "Order added successfully with Order ID: " << newID << endl;
+                }
+                break;
+            }
+
+            case 2: {
+                cout << "\n--- All Orders ---\n";
+                cout << left << setw(10) << "OrderID"
+                     << setw(15) << "Customer"
+                     << setw(12) << "Magwinyas"
+                     << "Total\n";
+                cout << "-------------------------------------------\n";
+                for (int i = 0; i < orderCount; i++) {
+                    if (orderID[i] != "0") {
+                        cout << left << setw(10) << orderID[i]
+                             << setw(15) << customerName[i]
+                             << setw(12) << numMagwinyas[i]
+                             << "R" << fixed << setprecision(2) << totalAmount[i] << endl;
+                    }
+                }
+                break;
+            }
+
+            case 3: {
+                string searchID;
+                cout << "Enter Order ID to search: ";
+                cin >> searchID;
+                bool found = false;
+
+                for (int i = 0; i < orderCount; i++) {
+                    if (orderID[i] == searchID) {
+                        cout << "\nOrder Found:\n";
+                        cout << "Order ID   : " << orderID[i] << endl;
+                        cout << "Customer   : " << customerName[i] << endl;
+                        cout << "Magwinyas  : " << numMagwinyas[i] << endl;
+                        cout << "Total      : R" << fixed << setprecision(2) << totalAmount[i] << endl;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    cout << "Order with ID \"" << searchID << "\" not found.\n";
+                }
+                break;
+            }
+
+            case 4: {
+                float revenue = 0.0;
+                for (int i = 0; i < orderCount; i++) {
+                    revenue += totalAmount[i];
+                }
+                cout << "Total Revenue: R" << fixed << setprecision(2) << revenue << endl;
+                break;
+            }
+
+            case 5: {
+                cout << "Exiting program... Goodbye!\n";
+                break;
+            }
+
+            default:
+                cout << "Invalid option. Please try again.\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+ }
